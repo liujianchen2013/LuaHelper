@@ -1,0 +1,21 @@
+{
+  "debug": [
+    {
+      "name": "LuaHelper-DebugFile",
+      "type": "LuaHelper-Debug",
+      "request": "launch",
+      "program": "${file}",
+      "cwd": "${workspaceFolder}",
+      "luaVersion": "5.4",
+      "stopOnEntry": true
+    },
+    {
+      "name": "LuaHelper-Attach",
+      "type": "LuaHelper-Debug",
+      "request": "attach",
+      "cwd": "${workspaceFolder}",
+      "connectionPort": 8818,
+      "stopOnEntry": false
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "manifestVersion": 1,
+  "type": "declarative",
+  "id": "luahelper.winc",
+  "name": "LuaHelper",
+  "version": "0.2.0",
+  "winc": ">=0.4.0",
+  "license": "BSD-3-Clause",
+  "description": "LuaHelper • Lua 智能提示、语义高亮、诊断、格式化和 LuaPanda 调试",
+  "categories": [
+    "languages"
+  ],
+  "permissions": [
+    "process"
+  ],
+  "contributes": {
+    "languageServers": [
+      {
+        "language": "lua",
+        "command": "node",
+        "args": [
+          "server.js"
+        ],
+        "initializationOptions": {
+          "client": "vsc",
+          "EnableReport": false
+        },
+        "platforms": [
+          "windows"
+        ]
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "LuaHelper-Debug",
+        "language": "lua",
+        "command": "node",
+        "args": [
+          "debug.js"
+        ],
+        "program": "${file}",
+        "platforms": [
+          "windows"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "id": "insert-debug-code",
+        "title": "LuaHelper · 插入 LuaPanda 调试代码",
+        "command": "node",
+        "args": [
+          "commands.js",
+          "insert"
+        ],
+        "output": "insert",
+        "platforms": [
+          "windows"
+        ],
+        "when": {
+          "extensions": [
+            "lua"
+          ]
+        },
+        "in": "background"
+      },
+      {
+        "id": "open-debug-folder",
+        "title": "LuaHelper · 打开调试资源目录",
+        "command": "node",
+        "args": [
+          "commands.js",
+          "folder"
+        ],
+        "output": "notify",
+        "platforms": [
+          "windows"
+        ],
+        "when": {
+          "extensions": [
+            "lua"
+          ]
+        },
+        "in": "background"
+      },
+      {
+        "id": "set-format-config",
+        "title": "LuaHelper · 打开格式化配置",
+        "command": "node",
+        "args": [
+          "commands.js",
+          "format"
+        ],
+        "output": "notify",
+        "platforms": [
+          "windows"
+        ],
+        "when": {
+          "extensions": [
+            "lua"
+          ]
+        },
+        "in": "background"
+      },
+      {
+        "id": "copy-debug-file",
+        "title": "LuaHelper · 复制 LuaPanda.lua 到当前目录",
+        "command": "node",
+        "args": [
+          "commands.js",
+          "panda",
+          "${file:dir}"
+        ],
+        "output": "notify",
+        "platforms": [
+          "windows"
+        ],
+        "when": {
+          "extensions": [
+            "lua"
+          ]
+        },
+        "in": "background"
+      },
+      {
+        "id": "copy-luasocket-51",
+        "title": "LuaHelper · 复制 LuaSocket 5.1 到当前目录",
+        "command": "node",
+        "args": [
+          "commands.js",
+          "socket",
+          "${file:dir}",
+          "5.1"
+        ],
+        "output": "notify",
+        "platforms": [
+          "windows"
+        ],
+        "when": {
+          "extensions": [
+            "lua"
+          ]
+        },
+        "in": "background"
+      },
+      {
+        "id": "copy-luasocket-52",
+        "title": "LuaHelper · 复制 LuaSocket 5.2 到当前目录",
+        "command": "node",
+        "args": [
+          "commands.js",
+          "socket",
+          "${file:dir}",
+          "5.2"
+        ],
+        "output": "notify",
+        "platforms": [
+          "windows"
+        ],
+        "when": {
+          "extensions": [
+            "lua"
+          ]
+        },
+        "in": "background"
+      },
+      {
+        "id": "copy-luasocket-53",
+        "title": "LuaHelper · 复制 LuaSocket 5.3 到当前目录",
+        "command": "node",
+        "args": [
+          "commands.js",
+          "socket",
+          "${file:dir}",
+          "5.3"
+        ],
+        "output": "notify",
+        "platforms": [
+          "windows"
+        ],
+        "when": {
+          "extensions": [
+            "lua"
+          ]
+        },
+        "in": "background"
+      },
+      {
+        "id": "copy-luasocket-54",
+        "title": "LuaHelper · 复制 LuaSocket 5.4 到当前目录",
+        "command": "node",
+        "args": [
+          "commands.js",
+          "socket",
+          "${file:dir}",
+          "5.4"
+        ],
+        "output": "notify",
+        "platforms": [
+          "windows"
+        ],
+        "when": {
+          "extensions": [
+            "lua"
+          ]
+        },
+        "in": "background"
+      },
+      {
+        "id": "lua-doc",
+        "title": "LuaHelper · 打开 Lua 5.4 离线手册",
+        "command": "node",
+        "args": [
+          "commands.js",
+          "manual"
+        ],
+        "output": "notify",
+        "platforms": [
+          "windows"
+        ],
+        "when": {
+          "extensions": [
+            "lua"
+          ]
+        },
+        "in": "background"
+      }
+    ]
+  }
+}
